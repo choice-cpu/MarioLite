@@ -22,4 +22,9 @@ public static class Setup
         EditorBuildSettings.scenes = new[] { new EditorBuildSettingsScene("Assets/Main.unity", true) };
         AssetDatabase.SaveAssets();
     }
+
+    public static void OpenScene()
+    {
+        EditorSceneManager.OpenScene("Assets/Main.unity");
+    }
 }
