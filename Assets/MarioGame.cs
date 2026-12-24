@@ -50,8 +50,8 @@ public class MarioGame : MonoBehaviour
     Transform Box(string name, float x, float y, float w, float h, Color col, Transform parent = null)
     {
         var go = new GameObject(name);
-        if (parent) go.transform.SetParent(parent);
-        go.transform.position = new Vector3(x, y, 0);
+        if (parent) { go.transform.SetParent(parent, false); go.transform.localPosition = new Vector3(x, y, 0); }
+        else go.transform.position = new Vector3(x, y, 0);
         go.transform.localScale = new Vector3(w, h, 1);
         var sr = go.AddComponent<SpriteRenderer>();
         sr.sprite = pixel; sr.color = col;
