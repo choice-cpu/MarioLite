@@ -33,7 +33,7 @@ public class MarioGame : MonoBehaviour
 
     class Enemy { public Transform t; public float dir = -1; public bool alive = true; }
 
-    void Awake()
+    void OnEnable()
     {
         if (pixel == null)
         {
@@ -41,9 +41,12 @@ public class MarioGame : MonoBehaviour
             tex.SetPixel(0, 0, Color.white); tex.Apply();
             pixel = Sprite.Create(tex, new Rect(0, 0, 1, 1), new Vector2(.5f, .5f), 1);
         }
-        Camera.main.orthographic = true;
-        Camera.main.orthographicSize = 6.8f;
-        Camera.main.backgroundColor = new Color(.43f, .78f, 1f);
+        if (Camera.main)
+        {
+            Camera.main.orthographic = true;
+            Camera.main.orthographicSize = 6.8f;
+            Camera.main.backgroundColor = new Color(.43f, .78f, 1f);
+        }
         Build();
     }
 
@@ -105,6 +108,7 @@ public class MarioGame : MonoBehaviour
 
     void Update()
     {
+        if (player == null || Camera.main == null) { OnEnable(); return; }
         if (Input.GetKeyDown(KeyCode.R)) { score = 0; lives = 3; collected = 0; Build(); }
         if (playing) MovePlayer();
         Camera.main.transform.position = new Vector3(Mathf.Clamp(player.position.x, 7.5f, W - 7.5f), 6.2f, -10);
