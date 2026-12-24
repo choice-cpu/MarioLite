@@ -123,7 +123,7 @@ public class MarioGame : MonoBehaviour
         var p = player.position;
         p.x += vel.x * dt;
         foreach (var b in blocks)
-            if (Hit(p, b.position, .62f, .82f))
+            if (Hit(p, b.position, .62f, .78f)) // 收窄高度，避免把脚下的格子当成墙
             { p.x = b.position.x + (vel.x > 0 ? -.81f : .81f); vel.x = 0; }
         player.position = p;
 
