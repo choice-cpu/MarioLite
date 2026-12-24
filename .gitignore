@@ -1,0 +1,16 @@
+Library/
+Temp/
+Logs/
+Obj/
+Build/
+Builds/
+UserSettings/
+*.csproj
+*.sln
+*.unityproj
+*.pidb
+*.booproj
+*.suo
+*.user
+*.userprefs
+.DS_Store
