@@ -117,7 +117,7 @@ public class MarioGame : MonoBehaviour
                    - (Input.GetKey(KeyCode.A) || Input.GetKey(KeyCode.LeftArrow) ? 1 : 0);
         vel.x = Mathf.MoveTowards(vel.x, move * 6f, 30f * dt);
         bool jump = Input.GetKeyDown(KeyCode.Space) || Input.GetKeyDown(KeyCode.W) || Input.GetKeyDown(KeyCode.UpArrow);
-        if (jump && grounded) { vel.y = 10.6f; grounded = false; }
+        if (jump && grounded) { vel.y = 13.5f; grounded = false; }
         vel.y = Mathf.Max(vel.y - 26f * dt, -16f);
 
         var p = player.position;
